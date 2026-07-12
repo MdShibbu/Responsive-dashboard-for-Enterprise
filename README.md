@@ -1,4 +1,4 @@
-# StockPilot — Inventory & Order Management System
+# StockPilot  Inventory & Order Management System
 
 A full-stack, responsive inventory and order management system built for the Ethara assessment. It provides a clean operations dashboard for catalog, customer, order, and stock management.
 
