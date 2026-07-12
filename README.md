@@ -91,8 +91,7 @@ The supplied `docker-compose.yml` can also be used to deploy all services togeth
 
 ## Submission checklist
 
-- [ ] Push this repository to GitHub.
-- [ ] Add GitHub repository URL here: `https://github.com/<your-username>/<repository-name>`
+- [x] GitHub repository: [MdShibbu/Responsive-dashboard-for-Enterprise — assessment branch](https://github.com/MdShibbu/Responsive-dashboard-for-Enterprise/tree/codex/stockpilot-assignment)
 - [ ] Add Docker image URL here (optional if using a registry): `<image URL>`
 - [ ] Add frontend URL here: `<public frontend URL>`
 - [ ] Add backend/API URL here: `<public backend URL>`
