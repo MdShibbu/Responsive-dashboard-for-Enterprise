@@ -4,6 +4,7 @@ os.environ["DATABASE_URL"] = "sqlite:///./test_inventory.db"
 
 from fastapi.testclient import TestClient
 
+from app.config import Settings
 from app.database import Base, engine
 from app.main import app
 
@@ -41,3 +42,8 @@ def test_sku_and_email_must_be_unique():
         customer = {"name": "Linus", "email": "linus@example.com"}
         assert client.post("/api/customers", json=customer).status_code == 201
         assert client.post("/api/customers", json=customer).status_code == 409
+
+
+def test_managed_postgres_connection_urls_are_supported():
+    settings = Settings(database_url="postgresql://user:pass@host:5432/inventory")
+    assert settings.database_url == "postgresql+psycopg://user:pass@host:5432/inventory"

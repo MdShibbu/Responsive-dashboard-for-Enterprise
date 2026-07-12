@@ -80,7 +80,7 @@ Tests cover order stock reduction, rejection of insufficient-stock orders, and t
 
 ## Deployment
 
-Deploy the frontend and API independently on services such as Vercel/Netlify and Render/Railway/Fly.io, with a managed PostgreSQL database.
+Deploy the frontend and API independently on a free static host such as Netlify and an API host such as Render, with a managed PostgreSQL database.
 
 1. Create a managed PostgreSQL database and copy its connection URL.
 2. Deploy `backend` as a Docker service. Set `DATABASE_URL` and `CORS_ORIGINS` (the exact frontend URL).
@@ -88,6 +88,16 @@ Deploy the frontend and API independently on services such as Vercel/Netlify and
 4. Update the API `CORS_ORIGINS` to include the deployed frontend domain, then check `<API_URL>/health` and the live UI.
 
 The supplied `docker-compose.yml` can also be used to deploy all services together on a Docker-capable host. No credentials are committed; copy the example environment file and use platform-managed secrets.
+
+### Free deployment path: Render + Netlify
+
+The repository includes `render.yaml` and `netlify.toml` for this route.
+
+1. In Render, create a **Blueprint** from this repository. It creates the API service and PostgreSQL database. Set `CORS_ORIGINS` to your final Netlify URL after the frontend is deployed.
+2. In Netlify, import the same repository and select the `main` branch. The included `netlify.toml` builds `frontend` automatically. Set `VITE_API_URL` to the public Render API URL (for example, `https://stockpilot-api.onrender.com`) before deploying.
+3. Copy the Netlify URL into `CORS_ORIGINS` in Render, redeploy the API, then verify `<render-url>/health` and the web interface.
+
+Render provides the database URL in its standard `postgresql://...` format; the API automatically converts it to the SQLAlchemy/psycopg format it needs.
 
 ## Submission checklist
 
